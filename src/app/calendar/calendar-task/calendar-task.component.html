@@ -1,0 +1,50 @@
+@if (task) {
+<button type="button" (click)="selected.emit(task)" [attr.aria-label]="ariaLabel" [title]="task.title"
+  class="flex w-full min-w-0 cursor-pointer text-left transition-colors hover:border-custom-blue" [class]="
+    overdue
+      ? 'border-custom-red-urgent bg-custom-red-urgent/10 text-custom-red-urgent'
+      : 'border-transparent bg-raised text-ink'
+  " [class.opacity-60]="pastDone" [class.rounded-md]="compact" [class.rounded-2xl]="!compact" [class.border]="true" [class.shadow-custom-card]="true"
+  [class.items-center]="compact" [class.gap-2]="true" [class.px-2]="compact" [class.py-1]="compact"
+  [class.flex-col]="!compact" [class.p-3]="!compact" [class.text-xs]="compact" [class.text-sm]="!compact">
+  @if (compact) {
+  <span class="h-3 w-1 shrink-0 rounded-full" [ngStyle]="{ 'background-color': task.category?.color }"></span>
+  <span class="min-w-0 flex-1 truncate" [class.line-through]="pastDone">{{ task.title }}</span>
+  @if (task.urgency?.image) {
+  <img [src]="task.urgency.image" [alt]="task.urgency.name" class="h-3 w-3 shrink-0" />
+  }
+  } @else {
+  <div class="flex flex-wrap items-center gap-1">
+    <span [ngStyle]="{ 'background-color': task.category?.color }"
+      class="w-fit rounded-md px-3 py-0.5 text-xs text-white">{{ task.category?.name }}</span>
+    @if (overdue) {
+    <span class="rounded-md bg-custom-red-urgent px-2 py-0.5 text-xs font-semibold text-white">Overdue</span>
+    }
+  </div>
+  <span class="break-words font-semibold" [class.line-through]="pastDone">{{ task.title }}</span>
+  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
+    <span class="rounded-md border px-2 py-0.5 text-xs" [class.border-dashed]="task.status === 'triage'"
+      [class.border-line]="!overdue" [class.border-custom-red-urgent]="overdue">{{ statusLabel }}</span>
+    @if (task.urgency?.image) {
+    <img [src]="task.urgency.image" [alt]="task.urgency.name" class="h-4 w-4 shrink-0" />
+    }
+  </div>
+  @if (task.assignedTo?.length) {
+  <div class="flex pr-1">
+    @for (contact of task.assignedTo; track contact.email ?? $index; let i = $index) {
+    @if (i < 2) {
+    <span
+      class="-mr-1 box-border flex h-6 min-w-[24px] shrink-0 items-center justify-center rounded-full border border-raised text-[10px] text-white"
+      [ngStyle]="{ backgroundColor: contact.backgroundColor }">{{ contact.abbrevation }}</span>
+    }
+    }
+    @if (task.assignedTo.length > 2) {
+    <span
+      class="-mr-1 box-border flex h-6 min-w-[24px] shrink-0 items-center justify-center rounded-full border border-raised bg-custom-grey-blue px-1 text-[10px] text-white">+{{
+      task.assignedTo.length - 2 }}</span>
+    }
+  </div>
+  }
+  }
+</button>
+}

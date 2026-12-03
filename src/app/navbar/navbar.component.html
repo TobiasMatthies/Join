@@ -1,26 +1,31 @@
 <div
   class="flex w-full flex-col items-center justify-between border-r border-t bg-surface lg:h-full lg:w-52 lg:border-t-0 lg:pt-12 lg:pb-24">
   @if (user) {
-  <div class="flex w-full justify-around gap-5 lg:w-auto lg:flex-col lg:font-light">
+  <div class="flex w-full justify-around gap-1 sm:gap-5 lg:w-auto lg:flex-col lg:font-light">
     <a routerLink="/summary" [routerLinkActive]="'bg-custom-blue-active'"
-      class="flex flex-col items-center gap-5 py-2 px-2 sm:px-6 lg:flex-row lg:rounded-lg">
+      class="flex min-w-0 flex-1 flex-col items-center gap-5 py-2 px-1 sm:px-6 lg:flex-none lg:flex-row lg:rounded-lg">
       <img class="h-6 w-6" src="assets/img/Vector-9.svg" alt="summary" />
-      <span class="text-sm sm:text-base">Summary</span>
+      <span class="whitespace-nowrap text-sm sm:text-base">Summary</span>
     </a>
     <a routerLink="/board" [routerLinkActive]="'bg-custom-blue-active'"
-      class="flex flex-col items-center gap-5 py-2 px-2 sm:px-6 lg:flex-row lg:rounded-lg">
+      class="flex min-w-0 flex-1 flex-col items-center gap-5 py-2 px-1 sm:px-6 lg:flex-none lg:flex-row lg:rounded-lg">
       <img class="h-6 w-6" src="assets/img/Vector-10.svg" alt="board" />
-      <span class="text-sm sm:text-base">Board</span>
+      <span class="whitespace-nowrap text-sm sm:text-base">Board</span>
+    </a>
+    <a routerLink="/calendar" [routerLinkActive]="'bg-custom-blue-active'"
+      class="flex min-w-0 flex-1 flex-col items-center gap-5 py-2 px-1 sm:px-6 lg:flex-none lg:flex-row lg:rounded-lg">
+      <img class="h-6 w-6" src="assets/img/calendar.svg" alt="calendar" />
+      <span class="whitespace-nowrap text-sm sm:text-base">Calendar</span>
     </a>
     <a routerLink="/add-task" [routerLinkActive]="'bg-custom-blue-active'"
-      class="flex flex-col items-center gap-5 py-2 px-2 sm:px-6 lg:flex-row lg:rounded-lg">
+      class="flex min-w-0 flex-1 flex-col items-center gap-5 py-2 px-1 sm:px-6 lg:flex-none lg:flex-row lg:rounded-lg">
       <img class="h-6 w-6" src="assets/img/Group 1.svg" alt="add task" />
-      <span class="text-sm sm:text-base">Add Task</span>
+      <span class="whitespace-nowrap text-sm sm:text-base">Add Task</span>
     </a>
     <a routerLink="/contacts" [routerLinkActive]="'bg-custom-blue-active'"
-      class="flex flex-col items-center gap-5 py-2 px-2 sm:px-6 lg:flex-row lg:rounded-lg">
+      class="flex min-w-0 flex-1 flex-col items-center gap-5 py-2 px-1 sm:px-6 lg:flex-none lg:flex-row lg:rounded-lg">
       <img class="h-6 w-6" src="assets/img/Vector-12.svg" alt="contacts" />
-      <span class="text-sm sm:text-base">Contacts</span>
+      <span class="whitespace-nowrap text-sm sm:text-base">Contacts</span>
     </a>
   </div>
   }

@@ -5,6 +5,7 @@ import {
   transferArrayItem,
 } from '@angular/cdk/drag-drop';
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { NgClass } from '@angular/common';
 import { AddTaskOverlayComponent } from '../add-task/add-task-overlay/add-task-overlay.component';
@@ -96,6 +97,8 @@ export class BoardComponent implements OnInit {
     public taskDetailService: TaskDetailService,
     public addTaskService: AddTaskService,
     private dataStorageService: DataStorageService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {}
 
   async ngOnInit() {
@@ -105,6 +108,34 @@ export class BoardComponent implements OnInit {
     }
 
     this.filteredTasks = this.appStateService.tasks;
+    this.openTaskFromQueryParam();
+  }
+
+  /**
+   * opens the detail view for `/board?taskId=<id>` (e.g. coming from the calendar)
+   * and removes the param afterwards, so a refresh doesn't reopen it
+   */
+  openTaskFromQueryParam() {
+    const taskId = this.route.snapshot.queryParamMap.get('taskId');
+
+    if (taskId === null) {
+      return;
+    }
+
+    const task = (this.appStateService.tasks ?? []).find(
+      (task) => String(task.id) === taskId,
+    );
+
+    if (task) {
+      this.taskDetailService.openTaskDetailView(task);
+    }
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { taskId: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   changeStatus(event: CdkDragDrop<any>, status: string) {

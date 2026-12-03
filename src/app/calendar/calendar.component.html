@@ -1,0 +1,67 @@
+<app-layout>
+  <div class="container relative flex h-full w-full flex-col gap-5 overflow-y-auto px-[5%] pb-5 lg:font-light">
+    <span class="mt-5 self-start text-custom-blue lg:hidden">Kanban Project Management Tool</span>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 lg:pt-12">
+      <h1 class="text-3xl font-semibold lg:text-5xl">Calendar</h1>
+
+      <button type="button" (click)="exportCalendar()"
+        class="cursor-pointer rounded-lg border border-custom-blue-dark px-4 py-2 text-sm text-custom-blue-dark hover:bg-custom-blue-active">
+        Export (.ics)
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Previous" (click)="calendarService.prev()"
+          class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-raised hover:border-custom-blue">&lsaquo;</button>
+        <button type="button" aria-label="Next" (click)="calendarService.next()"
+          class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-raised hover:border-custom-blue">&rsaquo;</button>
+        <button type="button" (click)="calendarService.today()"
+          class="h-9 cursor-pointer rounded-lg border border-line bg-raised px-3 text-sm hover:border-custom-blue">Today</button>
+        <h2 class="ml-2 text-lg font-semibold">
+          @if (calendarService.view === 'month') {
+          {{ calendarService.anchorDate | date: 'MMMM yyyy' }}
+          } @else {
+          {{ days[0].date | date: 'd MMM' }} – {{ days[days.length - 1].date | date: 'd MMM yyyy' }}
+          }
+        </h2>
+      </div>
+
+      <div class="flex overflow-hidden rounded-lg border border-line text-sm" role="group" aria-label="Calendar view">
+        @for (v of views; track v.value) {
+        <button type="button" (click)="calendarService.setView(v.value)" [attr.aria-pressed]="calendarService.view === v.value"
+          class="cursor-pointer px-3 py-2"
+          [class]="calendarService.view === v.value ? 'bg-custom-blue-dark text-white' : 'bg-raised hover:bg-custom-blue-active'">{{
+          v.label }}</button>
+        }
+      </div>
+    </div>
+
+    @if (loaded) {
+    <app-calendar-grid [days]="days" [tasksByDay]="tasksByDay" [view]="calendarService.view"
+      (taskSelected)="openTask($event)" (moreSelected)="openDay($event)"></app-calendar-grid>
+    @if (tasks.length === 0) {
+    <p class="text-custom-placeholder-gray">There are no tasks yet. Create a task to see it in the calendar.</p>
+    }
+    } @else {
+    <p class="text-custom-placeholder-gray">Loading tasks…</p>
+    }
+  </div>
+
+  @if (selectedDay) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4" (click)="closeDay()">
+    <div class="flex max-h-full w-full max-w-md flex-col gap-3 overflow-y-auto rounded-3xl bg-surface p-5" role="dialog"
+      aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">{{ selectedDay.date | date: 'fullDate' }}</h3>
+        <button type="button" aria-label="Close" class="cursor-pointer px-2 text-2xl leading-none" (click)="closeDay()">&times;</button>
+      </div>
+      @for (task of selectedDayTasks; track task.id) {
+      <app-calendar-task [task]="task" [overdue]="calendarService.isOverdue(task)"
+        [pastDone]="calendarService.isPastDone(task)" (selected)="openTask($event)"></app-calendar-task>
+      }
+    </div>
+  </div>
+  }
+</app-layout>

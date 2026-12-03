@@ -6,6 +6,7 @@ import { LoginComponent } from './auth/login/login.component';
 import { SignupComponent } from './auth/signup/signup.component';
 import { WelcomeComponent } from './auth/welcome/welcome.component';
 import { BoardComponent } from './board/board.component';
+import { CalendarComponent } from './calendar/calendar.component';
 import { ContactsComponent } from './contacts/contacts.component';
 import { CreateRequestComponent } from './email-requests/create-request/create-request.component';
 import { HelpSectionComponent } from './help-section/help-section.component';
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'create-request', component: CreateRequestComponent },
   { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
   { path: 'board', component: BoardComponent, canActivate: [AuthGuard] },
+  { path: 'calendar', component: CalendarComponent, canActivate: [AuthGuard] },
   { path: 'add-task', component: AddTaskComponent, canActivate: [AuthGuard] },
   { path: 'contacts', component: ContactsComponent, canActivate: [AuthGuard] },
   {
