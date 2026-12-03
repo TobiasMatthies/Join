@@ -2,6 +2,10 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.6.
 
+## Setup
+
+Install dependencies with `pnpm install` (preferred). npm also works, but the committed lockfile is `pnpm-lock.yaml`, and `package-lock.json` is git-ignored.
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
