@@ -1,0 +1,84 @@
+<div class="relative">
+  <button type="button"
+    class="group box-border flex h-[49px] items-center gap-3 rounded-lg px-4 text-xl outline-solid outline-1 transition-all hover:shadow-md hover:outline-2 hover:outline-custom-blue lg:font-light"
+    [ngClass]="activeCount > 0 ? 'outline-custom-blue' : 'outline-gray-400'" (click)="panelOpen = !panelOpen"
+    aria-haspopup="true" [attr.aria-expanded]="panelOpen">
+    <span class="group-hover:text-custom-blue" [ngClass]="activeCount > 0 ? 'text-custom-blue' : 'text-gray-400'">Filter</span>
+    @if (activeCount > 0) {
+    <span class="flex h-6 min-w-6 items-center justify-center rounded-full bg-custom-blue px-1 text-sm text-white">{{ activeCount }}</span>
+    }
+  </button>
+
+@if (panelOpen) {
+<div class="fixed inset-0 z-10" (click)="panelOpen = false"></div>
+<div
+  class="absolute left-0 top-full z-20 mt-2 flex max-h-[70vh] w-[min(92vw,360px)] flex-col gap-4 overflow-y-auto rounded-lg border border-line bg-raised p-4 shadow-custom-card">
+  <fieldset>
+    <legend class="mb-1 font-semibold text-custom-title-gray">Urgency</legend>
+    @for (option of urgencyOptions; track option) {
+    <label class="flex cursor-pointer items-center gap-2 py-0.5 text-sm capitalize">
+      <input type="checkbox" [checked]="isSelected('urgency', option)" (change)="toggle('urgency', option)" />
+      {{ option }}
+    </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend class="mb-1 font-semibold text-custom-title-gray">Assigned to</legend>
+    <label class="flex cursor-pointer items-center gap-2 py-0.5 text-sm">
+      <input type="checkbox" [checked]="isSelected('assignees', unassigned)" (change)="toggle('assignees', unassigned)" />
+      Unassigned
+    </label>
+    @for (contact of appStateService.contacts; track contact.email) {
+    <label class="flex cursor-pointer items-center gap-2 py-0.5 text-sm">
+      <input type="checkbox" [checked]="isSelected('assignees', contact.email)" (change)="toggle('assignees', contact.email)" />
+      {{ contact.name }}
+    </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend class="mb-1 font-semibold text-custom-title-gray">Category</legend>
+    @for (category of appStateService.categories; track category.name) {
+    <label class="flex cursor-pointer items-center gap-2 py-0.5 text-sm">
+      <input type="checkbox" [checked]="isSelected('categories', category.name)" (change)="toggle('categories', category.name)" />
+      {{ category.name }}
+    </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend class="mb-1 font-semibold text-custom-title-gray">Due date</legend>
+    @for (option of dueOptions; track option[0]) {
+    <label class="flex cursor-pointer items-center gap-2 py-0.5 text-sm">
+      <input type="checkbox" [checked]="isSelected('due', option[0])" (change)="toggle('due', option[0])" />
+      {{ option[1] }}
+    </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend class="mb-1 font-semibold text-custom-title-gray">Created by</legend>
+    @for (option of aiOptions; track option.value) {
+    <label class="flex cursor-pointer items-center gap-2 py-0.5 text-sm">
+      <input type="radio" name="ai-filter" [checked]="filterService.filter.ai === option.value" (change)="setAi(option.value)" />
+      {{ option.label }}
+    </label>
+    }
+  </fieldset>
+</div>
+}
+</div>
+
+@if (activeCount > 0) {
+<div class="order-last flex w-full flex-wrap items-center gap-3">
+  @for (chip of filterService.chips(); track chip.key + chip.value) {
+  <span class="flex items-center gap-1 rounded-full bg-custom-blue-active px-3 py-1 text-sm text-custom-blue-dark">
+    {{ chip.label }}
+    <button type="button" class="px-1 leading-none" [attr.aria-label]="'Remove filter ' + chip.label"
+      (click)="removeChip(chip)">&times;</button>
+  </span>
+  }
+  <button type="button" class="text-sm text-custom-blue underline" (click)="clearAll()">Clear all</button>
+</div>
+}

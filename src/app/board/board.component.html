@@ -2,12 +2,14 @@
   <div class="container flex w-full flex-col items-center px-[5%] lg:h-full">
     <span class="mt-5 self-start text-custom-blue lg:hidden">Kanban Project Management Tool</span>
 
-    <div class="flex w-full gap-5 py-5 lg:py-12">
+    <div class="flex w-full flex-wrap items-center gap-5 py-5 lg:py-12">
       <div class="flex min-w-fit justify-between rounded-lg border border-field p-2 lg:w-1/5">
         <input class="custom-placeholder-custom-gray text-sm lg:font-light" placeholder="Find Task" type="text"
-          id="filter" (keyup)="searchTasks()" />
+          id="filter" [value]="taskFilterService.searchText" (input)="searchTasks($any($event.target).value)" />
         <img src="assets/img/search.svg" alt="search" />
       </div>
+
+      <app-task-filter (changed)="onFilterChanged()"></app-task-filter>
 
       <app-button-primary class="hidden sm:block" (click)="addTaskService.toggleAddTaskOverlay()">
         <div class="flex h-[33px] items-center gap-2">
