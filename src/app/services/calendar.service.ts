@@ -102,7 +102,7 @@ export class CalendarService {
     return days;
   }
 
-  private startOfWeek(date: Date): Date {
+  startOfWeek(date: Date): Date {
     const offset = (date.getDay() - this.weekStartsOn + 7) % 7;
     return new Date(date.getFullYear(), date.getMonth(), date.getDate() - offset);
   }
